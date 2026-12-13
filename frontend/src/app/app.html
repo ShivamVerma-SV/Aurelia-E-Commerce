@@ -1,0 +1,35 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="wordmark" routerLink="/" aria-label="Aurelia home">AURELIA<span>.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a routerLink="/shop" routerLinkActive="current">Shop</a>
+      @if (session.user()?.role === 'CUSTOMER') {
+        <a routerLink="/orders" routerLinkActive="current">Orders</a>
+      }
+    </nav>
+    <div class="account-nav">
+      @if (session.user()) {
+        <button type="button" class="text-button" (click)="logout()">Sign out</button>
+      } @else {
+        <a routerLink="/login">Sign in</a>
+      }
+      @if (session.user()?.role !== 'ADMIN') {
+        <a class="bag-link" routerLink="/cart">Bag <span>{{ api.cartCount() }}</span></a>
+      }
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><router-outlet /></main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="wordmark" routerLink="/" aria-label="Aurelia home">AURELIA<span>.</span></a>
+    <span>Everyday carry and travel goods</span>
+    <a routerLink="/shop">Explore the shop <span aria-hidden="true">↗</span></a>
+  </div>
+</footer>
+<div class="toast-region" role="status" aria-live="polite">
+  @if (toast.message(); as message) {
+    <div class="toast">{{ message }} <button type="button" aria-label="Dismiss notification" (click)="toast.dismiss()">×</button></div>
+  }
+</div>
