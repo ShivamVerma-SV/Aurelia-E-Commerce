@@ -82,10 +82,6 @@ See the [testing guide](docs/TESTING.md) for MySQL verification and end-to-end b
 
 See the [live bag, order confirmation, and administrator screenshots](docs/UI-DESIGN.md#live-captures).
 
-## Project team
-
-Kumari Aditi, Shivi Tripathi, Kushagra Srivastava, and Shivam Verma.
-
 ## Project documentation
 
 - [Architecture and API](docs/ARCHITECTURE.md)
