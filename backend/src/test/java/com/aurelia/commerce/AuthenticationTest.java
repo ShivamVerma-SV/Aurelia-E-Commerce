@@ -4,6 +4,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.UUID;
 
 import com.aurelia.commerce.repository.AccountRepository;
 import org.junit.jupiter.api.Test;
@@ -26,24 +27,28 @@ class AuthenticationTest {
 
     @Test
     void customerRegistersLogsInAndRevokesItsJwtAtLogout() throws Exception {
+        String email = "Auth-" + UUID.randomUUID() + "@example.test";
         String form = """
-                {"name":"Test Customer","email":"Auth@example.test","password":"test-password"}
-                """;
+                {"name":"Test Customer","email":"%s","password":"test-password"}
+                """.formatted(email);
         var register = send("POST", "/auth/register", form, null);
         assertEquals(201, register.statusCode(), register.body());
         var session = json.readTree(register.body());
-        assertEquals("CUSTOMER", session.path("user").path("role").asText());
+        assertEquals("CUSTOMER", session.path("user").path("role").asString());
         assertFalse(register.body().contains("password"));
-        var account = accounts.findByEmail("auth@example.test").orElseThrow();
+        var account = accounts.findByEmail(email.toLowerCase(java.util.Locale.ROOT)).orElseThrow();
         assertTrue(passwordEncoder.matches("test-password", account.passwordHash()));
         assertEquals(409, send("POST", "/auth/register", form, null).statusCode());
         assertEquals(401, send("POST", "/auth/login", form.replace("test-password", "wrong-password"), null).statusCode());
 
         var login = send("POST", "/auth/login", form, null);
         assertEquals(200, login.statusCode(), login.body());
-        String token = json.readTree(login.body()).path("token").asText();
+        String token = json.readTree(login.body()).path("token").asString();
         assertEquals(200, send("GET", "/auth/me", null, token).statusCode());
-        assertEquals(403, send("GET", "/admin/dashboard", null, token).statusCode());
+        var forbidden = send("GET", "/admin/dashboard", null, token);
+        assertEquals(403, forbidden.statusCode());
+        assertTrue(forbidden.headers().firstValue("content-type").orElse("").startsWith("application/problem+json"));
+        assertEquals(403, json.readTree(forbidden.body()).path("status").asInt());
         assertEquals(204, send("POST", "/auth/logout", null, token).statusCode());
         assertEquals(401, send("GET", "/auth/me", null, token).statusCode());
     }

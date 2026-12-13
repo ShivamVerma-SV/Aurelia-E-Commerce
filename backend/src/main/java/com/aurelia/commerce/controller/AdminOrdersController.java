@@ -1,5 +1,6 @@
 package com.aurelia.commerce.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import com.aurelia.commerce.dto.CatalogueDtos.Listing;
 import com.aurelia.commerce.dto.OrderDtos.*;
 import com.aurelia.commerce.enums.OrderStatus;
@@ -7,6 +8,7 @@ import com.aurelia.commerce.service.OrderService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/api/v1/admin")
 public class AdminOrdersController {

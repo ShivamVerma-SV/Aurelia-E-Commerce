@@ -1,5 +1,6 @@
 package com.aurelia.commerce.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import com.aurelia.commerce.dto.AuthDtos.*;
 import com.aurelia.commerce.service.AuthService;
 import jakarta.validation.Valid;
@@ -28,11 +29,13 @@ public class AuthController {
         return auth.login(form);
     }
 
+    @SecurityRequirement(name = "bearerAuth")
     @GetMapping("/me")
     Profile me(@AuthenticationPrincipal Jwt token) {
         return auth.me(Long.parseLong(token.getSubject()));
     }
 
+    @SecurityRequirement(name = "bearerAuth")
     @PostMapping("/logout")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void logout(@AuthenticationPrincipal Jwt token) {

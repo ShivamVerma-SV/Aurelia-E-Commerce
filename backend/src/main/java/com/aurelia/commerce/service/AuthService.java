@@ -66,10 +66,15 @@ public class AuthService {
 
     @Transactional
     public void provisionAdmin(String email, String password) {
-        if (accounts.findByEmail(email(email)).isPresent()) {
+        String normalizedEmail = email(email);
+        var existing = accounts.findByEmail(normalizedEmail);
+        if (existing.isPresent()) {
+            if (existing.get().role() != Role.ADMIN) {
+                throw CommerceException.conflict("ADMIN_EMAIL already belongs to a customer account.");
+            }
             return;
         }
-        accounts.save(new Account("Aurelia Administrator", email(email), hash(password), Role.ADMIN));
+        accounts.save(new Account("Aurelia Administrator", normalizedEmail, hash(password), Role.ADMIN));
     }
 
     private Session session(Account account) {

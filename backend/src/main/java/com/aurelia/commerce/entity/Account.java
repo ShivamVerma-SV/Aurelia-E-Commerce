@@ -35,8 +35,4 @@ public class Account {
     public String passwordHash() { return passwordHash; }
     public Role role() { return role; }
     public long tokenVersion() { return tokenVersion; }
-
-    public void revokeTokens() {
-        tokenVersion++;
-    }
 }

@@ -62,6 +62,10 @@ public class OrderService {
         return details(header(id, customer));
     }
 
+    public Listing<OrderSummary> list(long customer, int page, int size) {
+        return list(customer, null, page, size);
+    }
+
     public Listing<OrderSummary> list(long customer, OrderStatus status, int page, int size) {
         if (page < 0 || page > 100_000 || size < 1 || size > 100) {
             throw new IllegalArgumentException("Invalid order pagination.");

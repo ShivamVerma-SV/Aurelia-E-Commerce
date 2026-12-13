@@ -3,6 +3,10 @@ package com.aurelia.commerce;
 import java.math.BigDecimal;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Stream;
 
 import com.aurelia.commerce.service.AuthService;
 import org.junit.jupiter.api.BeforeEach;
@@ -121,13 +125,46 @@ class CommerceFlowTest {
                 .subtract(before).compareTo(new BigDecimal("295.00")));
     }
 
+    @Test
+    void simultaneousCheckoutsCannotBothPurchaseTheLastUnit() throws Exception {
+        long category = category("Concurrent inventory test");
+        long product = product(category, "Last available item", 200, 1);
+        String first = customer();
+        String second = customer();
+        for (String token : new String[]{first, second}) {
+            post("/cart/items", token, Map.of("productId", product, "quantity", 1));
+            put("/cart/items/" + product, token, Map.of("quantity", 1));
+        }
+
+        var barrier = new CyclicBarrier(2);
+        try (var workers = Executors.newVirtualThreadPerTaskExecutor()) {
+            var attempts = Stream.of(first, second).map(token -> workers.submit(() -> {
+                barrier.await(10, TimeUnit.SECONDS);
+                try {
+                    post("/orders/checkout", token, checkoutForm());
+                    return 201;
+                } catch (org.springframework.web.client.HttpStatusCodeException e) {
+                    return e.getStatusCode().value();
+                }
+            })).toList();
+
+            int a = attempts.get(0).get(15, TimeUnit.SECONDS);
+            int b = attempts.get(1).get(15, TimeUnit.SECONDS);
+            assertEquals(201, Math.min(a, b));
+            assertEquals(409, Math.max(a, b));
+        }
+        assertEquals(0, get("/products/" + product, "").path("stock").asInt());
+        assertEquals(1, get("/orders", first).path("totalItems").asInt()
+                + get("/orders", second).path("totalItems").asInt());
+    }
+
     private String customer() {
         return post("/auth/register", "", Map.of("name", "Demo Customer", "email", UUID.randomUUID() + "@example.test",
                 "password", "local-test-password")).path("token").asString();
     }
 
     private long category(String name) {
-        return post("/admin/categories", admin, Map.of("name", name)).path("id").asLong();
+        return post("/admin/categories", admin, Map.of("name", name + " " + UUID.randomUUID())).path("id").asLong();
     }
 
     private long product(long category, String name, int price, int stock) {

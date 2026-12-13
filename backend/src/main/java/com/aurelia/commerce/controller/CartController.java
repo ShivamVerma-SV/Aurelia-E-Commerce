@@ -1,5 +1,6 @@
 package com.aurelia.commerce.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import com.aurelia.commerce.dto.CartDtos.*;
 import com.aurelia.commerce.service.CartService;
 import jakarta.validation.Valid;
@@ -7,6 +8,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/api/v1/cart")
 public class CartController {

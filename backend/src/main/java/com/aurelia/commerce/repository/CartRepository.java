@@ -26,16 +26,11 @@ public class CartRepository {
     }
 
     public void save(long customer, Line item) {
-        int count = db.sql("""
-                UPDATE cart_items SET quantity = :quantity WHERE user_id = :customer AND product_id = :product
+        db.sql("""
+                INSERT INTO cart_items (user_id, product_id, quantity) VALUES (:customer, :product, :quantity)
+                ON DUPLICATE KEY UPDATE quantity = :quantity
                 """).param("customer", customer).param("product", item.productId())
                 .param("quantity", item.quantity()).update();
-        if (count == 0) {
-            db.sql("""
-                    INSERT INTO cart_items (user_id, product_id, quantity) VALUES (:customer, :product, :quantity)
-                    """).param("customer", customer).param("product", item.productId())
-                    .param("quantity", item.quantity()).update();
-        }
     }
 
     public void remove(long customer, long product) {

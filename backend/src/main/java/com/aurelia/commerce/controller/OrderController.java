@@ -1,5 +1,6 @@
 package com.aurelia.commerce.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import com.aurelia.commerce.dto.CatalogueDtos.Listing;
 import com.aurelia.commerce.dto.OrderDtos.*;
 import com.aurelia.commerce.service.OrderService;
@@ -9,6 +10,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/api/v1/orders")
 public class OrderController {
@@ -27,7 +29,7 @@ public class OrderController {
     @GetMapping
     Listing<OrderSummary> list(@AuthenticationPrincipal Jwt token, @RequestParam(defaultValue = "0") int page,
                                @RequestParam(defaultValue = "20") int size) {
-        return orders.list(id(token), null, page, size);
+        return orders.list(id(token), page, size);
     }
 
     @GetMapping("/{id}")

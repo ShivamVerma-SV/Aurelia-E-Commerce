@@ -6,6 +6,7 @@ import javax.crypto.spec.SecretKeySpec;
 
 import com.aurelia.commerce.repository.AccountRepository;
 import com.aurelia.commerce.security.JwtTokens;
+import com.aurelia.commerce.security.SecurityErrors;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -59,7 +60,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain filterChain(HttpSecurity http, SecurityErrors errors) throws Exception {
         var authorities = new JwtGrantedAuthoritiesConverter();
         authorities.setAuthoritiesClaimName("role");
         authorities.setAuthorityPrefix("ROLE_");
@@ -76,7 +77,11 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/v1/cart/**", "/api/v1/orders/**").hasRole("CUSTOMER")
                         .anyRequest().authenticated())
-                .oauth2ResourceServer(server -> server.jwt(jwt -> jwt.jwtAuthenticationConverter(converter)))
+                .exceptionHandling(exceptions -> exceptions
+                        .authenticationEntryPoint(errors.unauthenticated()).accessDeniedHandler(errors.forbidden()))
+                .oauth2ResourceServer(server -> server
+                        .authenticationEntryPoint(errors.unauthenticated()).accessDeniedHandler(errors.forbidden())
+                        .jwt(jwt -> jwt.jwtAuthenticationConverter(converter)))
                 .build();
     }
 }
