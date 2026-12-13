@@ -11,7 +11,7 @@ public final class GstPricing {
         if (ratePercent.signum() < 0 || ratePercent.compareTo(BigDecimal.valueOf(100)) > 0) {
             throw new IllegalArgumentException("GST rate must be between 0 and 100 percent");
         }
-        this.ratePercent = ratePercent;
+        this.ratePercent = ratePercent.setScale(2, RoundingMode.UNNECESSARY);
     }
 
     public Totals calculate(List<BigDecimal> lineAmounts) {
