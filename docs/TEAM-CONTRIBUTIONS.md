@@ -2,13 +2,15 @@
 
 GitHub milestone pushes were authenticated as `ShivamVerma-SV`. The Git author configured for this checkout is Shivam Verma. Codex implemented and verified the changes in this repository under Shivam’s direction.
 
-The team has four planned roles for the college project. The allocation below records the proposed presentation and review responsibilities. The remaining names and any independently authored contributions can be added when the team confirms them.
+## Group members
 
-| Team member | Proposed responsibility |
-| --- | --- |
-| Shivam Verma | Backend architecture, authentication, integration and coordination |
-| Member 2 · name pending | Cart, GST, pricing and order workflow |
-| Member 3 · name pending | Angular customer interface |
-| Member 4 · name pending | Angular admin interface, testing and integration |
+- Kumari Aditi
+- Shivi Tripathi
+- Kushagra Srivastava
+- Shivam Verma
 
-Use the actual repository history for commit attribution. Teammate contributions and evaluation details have yet to be provided.
+## Proposed responsibilities
+
+Shivam Verma’s proposed responsibilities cover backend architecture, authentication, integration, and coordination. The remaining proposed areas cover cart, GST, pricing, and order workflow, as well as the Angular customer interface and the Angular admin interface and testing. Individual assignments for these areas are pending confirmation.
+
+Use the repository history for commit attribution. Independently authored teammate contributions can be recorded once confirmed.
