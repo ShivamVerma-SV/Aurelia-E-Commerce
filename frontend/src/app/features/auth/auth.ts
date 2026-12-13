@@ -16,19 +16,19 @@ import { Toast } from '../../core/toast';
       </header>
       <form class="panel stack" [formGroup]="form" (ngSubmit)="submit()" novalidate>
         @if (register) {
-          <label class="field">Name
-            <input formControlName="name" autocomplete="name" maxlength="100" required [attr.aria-invalid]="invalid('name')">
-            @if (invalid('name')) { <small class="invalid">Enter your name.</small> }
+          <label class="field"><span id="auth-name-label">Name</span>
+            <input formControlName="name" aria-labelledby="auth-name-label" [attr.aria-describedby]="invalid('name') ? 'auth-name-error' : null" autocomplete="name" maxlength="100" required [attr.aria-invalid]="invalid('name')">
+            @if (invalid('name')) { <small class="invalid" id="auth-name-error">Enter your name.</small> }
           </label>
         }
-        <label class="field">Email
-          <input type="email" formControlName="email" autocomplete="email" required [attr.aria-invalid]="invalid('email')">
-          @if (invalid('email')) { <small class="invalid">Enter a valid email address.</small> }
+        <label class="field"><span id="auth-email-label">Email</span>
+          <input type="email" formControlName="email" aria-labelledby="auth-email-label" [attr.aria-describedby]="invalid('email') ? 'auth-email-error' : null" autocomplete="email" required [attr.aria-invalid]="invalid('email')">
+          @if (invalid('email')) { <small class="invalid" id="auth-email-error">Enter a valid email address.</small> }
         </label>
-        <label class="field">Password
-          <input type="password" formControlName="password" [autocomplete]="register ? 'new-password' : 'current-password'"
+        <label class="field"><span id="auth-password-label">Password</span>
+          <input type="password" formControlName="password" aria-labelledby="auth-password-label" [attr.aria-describedby]="invalid('password') ? 'auth-password-error' : null" [autocomplete]="register ? 'new-password' : 'current-password'"
               maxlength="72" required [attr.aria-invalid]="invalid('password')">
-          @if (invalid('password')) { <small class="invalid">{{ register ? 'Use at least 8 characters.' : 'Enter your password.' }}</small> }
+          @if (invalid('password')) { <small class="invalid" id="auth-password-error">{{ register ? 'Use at least 8 characters.' : 'Enter your password.' }}</small> }
           @else if (register) { <small>At least 8 characters.</small> }
         </label>
         @if (error()) { <p class="alert" role="alert">{{ error() }}</p> }
