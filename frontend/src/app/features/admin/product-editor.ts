@@ -22,8 +22,8 @@ import { Toast } from '../../core/toast';
         <form class="panel stack editor" [formGroup]="form" (ngSubmit)="submit()" novalidate>
           <div class="form-grid">
             <label class="field">Product name <input formControlName="name" required maxlength="150"></label>
-            <label class="field">Category
-              <select formControlName="categoryId" required>
+            <label class="field"><span id="product-category-label">Category</span>
+              <select formControlName="categoryId" aria-labelledby="product-category-label" required>
                 <option [ngValue]="0" disabled>Select a category</option>
                 @for (category of categories(); track category.id) { <option [ngValue]="category.id">{{ category.name }}</option> }
               </select>
@@ -54,7 +54,8 @@ export class ProductEditor {
   readonly #api = inject(Api);
   readonly #toast = inject(Toast);
 
-  readonly id = Number(this.#route.snapshot.params['id'] ?? 0);
+  readonly routeId = this.#route.snapshot.paramMap.get('id');
+  readonly id = Number(this.routeId ?? 0);
   readonly destination = this.#route.snapshot.queryParamMap.get('from') === 'inventory' ? '/admin/inventory' : '/admin/products';
   readonly categories = signal<Category[]>([]);
   readonly error = signal('');
@@ -80,6 +81,11 @@ export class ProductEditor {
     this.ready.set(false);
     this.error.set('');
     this.submitted.set(false);
+    if (this.routeId !== null && (!Number.isSafeInteger(this.id) || this.id < 1)) {
+      this.error.set('Product ID is invalid.');
+      this.loading.set(false);
+      return;
+    }
     forkJoin({ categories: this.#api.categories(), product: this.id ? this.#api.product(this.id, true) : of(null) }).subscribe({
       next: ({ categories, product }) => {
         this.categories.set(categories);
