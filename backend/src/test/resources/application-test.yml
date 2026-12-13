@@ -3,3 +3,6 @@ spring:
     url: jdbc:h2:mem:aurelia;MODE=MySQL;DB_CLOSE_DELAY=-1
     username: sa
     password:
+
+aurelia:
+  jwt-secret: only-for-tests-aurelia-signing-key-32-bytes

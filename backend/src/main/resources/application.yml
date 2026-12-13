@@ -14,3 +14,9 @@ management:
     web:
       exposure:
         include: health
+
+aurelia:
+  jwt-secret: ${JWT_SECRET:}
+  gst-rate: ${GST_RATE:18}
+  admin-email: ${ADMIN_EMAIL:}
+  admin-password: ${ADMIN_PASSWORD:}
