@@ -91,3 +91,4 @@ See the [live bag, order confirmation, and administrator screenshots](docs/UI-DE
 - [Testing](docs/TESTING.md)
 - [Technical decisions](docs/TECHNICAL-DECISIONS.md)
 - [Team contributions](docs/TEAM-CONTRIBUTIONS.md)
+- [Submission report](submission/Aurelia_Full_Stack_Java_Project_Report.pdf)
