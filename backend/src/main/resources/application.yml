@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: aurelia-commerce
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

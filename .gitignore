@@ -1,0 +1,13 @@
+.DS_Store
+.idea/
+.vscode/
+*.iml
+.env
+.env.*
+!.env.example
+.gradle/
+**/build/
+**/node_modules/
+**/.angular/
+**/dist/
+**/coverage/
