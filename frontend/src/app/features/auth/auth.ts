@@ -75,7 +75,7 @@ export class AuthPage {
         this.#toast.show(this.register ? 'Your Aurelia account is ready.' : 'Signed in.');
         const target = this.#route.snapshot.queryParamMap.get('next');
         const validTarget = target?.startsWith('/') && !target.startsWith('//') && !target.includes('\\');
-        void this.#router.navigateByUrl(validTarget && target ? target : '/shop');
+        void this.#router.navigateByUrl(validTarget && target ? target : session.user.role === 'ADMIN' ? '/admin' : '/shop');
       },
       error: error => { this.error.set(errorMessage(error)); this.loading.set(false); },
     });

@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { customerGuard } from './core/security';
+import { adminGuard, customerGuard } from './core/security';
 
 export const routes: Routes = [
   { path: '', title: 'Aurelia | Carry well', loadComponent: () => import('./features/home/home').then(m => m.Home) },
@@ -13,5 +13,6 @@ export const routes: Routes = [
   { path: 'orders', title: 'Your orders | Aurelia', canActivate: [customerGuard], loadComponent: () => import('./features/orders/orders').then(m => m.OrdersPage) },
   { path: 'orders/:id/confirmation', title: 'Order placed | Aurelia', canActivate: [customerGuard], data: { confirmation: true }, loadComponent: () => import('./features/orders/order-detail').then(m => m.OrderDetailPage) },
   { path: 'orders/:id', title: 'Order details | Aurelia', canActivate: [customerGuard], loadComponent: () => import('./features/orders/order-detail').then(m => m.OrderDetailPage) },
+  { path: 'admin', canActivate: [adminGuard], canActivateChild: [adminGuard], loadChildren: () => import('./features/admin/admin.routes').then(m => m.adminRoutes) },
   { path: '**', redirectTo: '' },
 ];

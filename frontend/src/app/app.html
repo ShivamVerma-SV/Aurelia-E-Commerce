@@ -7,6 +7,9 @@
       @if (session.user()?.role === 'CUSTOMER') {
         <a routerLink="/orders" routerLinkActive="current">Orders</a>
       }
+      @if (session.user()?.role === 'ADMIN') {
+        <a routerLink="/admin" routerLinkActive="current">Admin</a>
+      }
     </nav>
     <div class="account-nav">
       @if (session.user()) {
