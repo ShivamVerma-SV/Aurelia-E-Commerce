@@ -1,6 +1,14 @@
 spring:
   application:
     name: aurelia-commerce
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/aurelia_db}
+    username: ${DB_USER:aurelia}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
 management:
   endpoints:
     web:
